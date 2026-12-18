@@ -1,0 +1,93 @@
+Moonlight Curtain Shop · Version 2
+
+যাদের আগের ভার্সন চলছে
+========================
+১. আগের curtain_shop ফোল্ডারটি htdocs-এর বাইরে কপি করে ব্যাকআপ রাখুন।
+২. নতুন ZIP আলাদা জায়গায় Extract করুন। নতুন curtain_shop ফোল্ডারে আগের
+   config এবং uploads ফোল্ডার দুটি কপি করে দিন। আগের সেটিংস ও ছবি রাখুন।
+৩. পুরোনো ফোল্ডারটি নিরাপদে সরিয়ে নতুন curtain_shop ফোল্ডারটি htdocs-এ রাখুন।
+   ঠিকানা হবে C:\xampp\htdocs\curtain_shop\index.php
+৪. Apache ও MySQL আগের পোর্টেই চালিয়ে http://localhost:8080/curtain_shop/
+   খুলুন। আপনার Apache অন্য পোর্টে থাকলে আগের ঠিকানা ব্যবহার করুন। Ctrl + F5 চাপুন।
+৫. আগের ব্যবহারকারীর ইমেইল ও পাসওয়ার্ড দিয়েই লগইন করুন। ডেটাবেজ নতুন করে
+   তৈরি বা SQL ফাইল আবার Import করার প্রয়োজন নেই। অপ্রত্যাশিতভাবে Setup
+   এলে আগে পুরোনো ডেটাবেজের নাম ও config ফাইল মিলিয়ে দেখুন।
+
+কীভাবে নতুন সুবিধাগুলো ব্যবহার করবেন
+• Admin → Categories → Add category বা Edit থেকে কভার ছবি দিন।
+• Manager → Products → Add product বা Edit থেকে পণ্যের ছবি দিন।
+  JPG, PNG, WebP ফাইল ব্যবহার করুন। সর্বোচ্চ ২ মেগাবাইট। নিজের ছবি না দিলে
+  উদাহরণ ছবি দেখাবে। ব্যক্তিগত ছবি দেবেন না, এই ছবিগুলো সবাই দেখতে পাবেন।
+• Home → Shop by category থেকে ক্যাটাগরি বাছুন। Collection-এ নাম বা রং
+  দিয়ে সার্চ করুন। View details → Order now থেকে অর্ডার করুন।
+• Admin → Awaiting approval চাপলে অনুমোদনের অপেক্ষায় থাকা অ্যাকাউন্ট দেখাবে।
+• Seller ও Customer পরিমাণ লিখলে সেভ করার আগেই মোট দামের হিসাব দেখতে পাবেন।
+• সার্ভিসের লেখাগুলো নমুনা। প্রয়োজন অনুযায়ী view/home.php-তে বদলাতে পারবেন।
+
+শুধু নতুন করে ইনস্টল করার জন্য
+==============================
+Moonlight Curtain Shop | XAMPP-এ চালানোর নিয়ম
+================================================
+
+১. ZIP খুলে curtain_shop ফোল্ডারটি C:\xampp\htdocs\ এর ভিতরে রাখুন।
+   ঠিক পথ হবে C:\xampp\htdocs\curtain_shop\index.php
+   একই নামের ফোল্ডারের ভিতরে আরেকটি curtain_shop থাকলে ভিতরেরটি htdocs-এ রাখুন।
+
+২. XAMPP Control Panel থেকে Apache এবং MySQL চালু করুন।
+
+৩. ব্রাউজারে http://localhost/curtain_shop/ খুলুন।
+   প্রথমবার Set up database চাপুন। এটি curtain_shop_ft ডেটাবেজ, টেবিল, নমুনা
+   পণ্য এবং চারটি ডেমো অ্যাকাউন্ট তৈরি করবে। আলাদা SQL ইমপোর্ট লাগবে না।
+
+   বিকল্প পদ্ধতি
+   http://localhost/phpmyadmin/ খুলে সার্ভারের Import ট্যাবে যান।
+   curtain_shop/database/curtain_shop.sql ফাইলটি নির্বাচন করে Import চাপুন।
+   তারপর http://localhost/curtain_shop/ আবার খুলুন।
+
+৪. Home থেকে ভূমিকা নির্বাচন করে লগইন করুন।
+   চারটি ডেমো অ্যাকাউন্টের পাসওয়ার্ড একই। বড় ও ছোট হাতের অক্ষর খেয়াল রাখুন।
+
+   পাসওয়ার্ড   Curtain@123
+
+   Admin       admin@curtain.test
+   Manager     manager@curtain.test
+   Seller      seller@curtain.test
+   Customer    customer@curtain.test
+
+৫. প্রতিটি ভূমিকায় দুটি করে ট্যাবে Add, View, Edit এবং Delete দেখান।
+   Admin       Users ও Categories
+   Manager     Products ও Suppliers
+   Seller      Sales ও Clients
+   Customer    My orders ও Addresses
+
+   প্রতিটি ট্যাবে নতুন রেকর্ড যোগ করে সেটি খুঁজুন, দেখুন, বদলান ও মুছুন।
+   অন্য টেবিলে ব্যবহৃত রেকর্ড সরাসরি মুছতে পারবেন না। নিজের Admin অ্যাকাউন্টও
+   মুছতে পারবেন না। অনুশীলনের জন্য আলাদা রেকর্ড তৈরি করুন।
+
+৬. Customer হিসেবে নতুন অর্ডার দিয়ে Manager হিসেবে Products-এ স্টক দেখুন।
+   Pending অবস্থায় Customer অর্ডার বদলাতে বা মুছতে পারে। Seller বা Manager
+   Online orders থেকে Manage চাপলে অর্ডার নিশ্চিত, বাতিল বা ডেলিভারি করতে পারে।
+   বাতিল করলে স্টক ফিরে আসে। Seller-এর Sales ট্যাব দোকানে সরাসরি বিক্রির জন্য।
+
+৭. নতুন Customer সরাসরি লগইন করতে পারে। অন্য তিনটি ভূমিকায় রেজিস্ট্রেশনের
+   পর ডেমো Admin দিয়ে Users → Edit → Account status → Active → Save user চাপুন।
+   রেজিস্ট্রেশনে নাম ইংরেজি অক্ষরে ও ফোন নম্বর ১১ অঙ্কে দিন।
+   Admin-এর ছবি হিসেবে পরীক্ষার জন্য assets/curtain_logo.png ব্যবহার করতে পারেন।
+
+৮. Remember my role টিক দিয়ে লগইন করুন। লগআউটের পরে Login খুললে আগের
+   ভূমিকা নির্বাচিত থাকবে। Search-এ লিখলে রিলোড ছাড়াই ফলাফল দেখা যাবে।
+   ব্রাউজারে F12 → Network → Fetch/XHR থেকে JSON response দেখাতে পারবেন।
+
+সমস্যা হলে
+• ফাইল ডাবল ক্লিক বা Live Server দিয়ে খুলবেন না। Apache-এর URL ব্যবহার করুন।
+• Apache 8080 পোর্টে চললে http://localhost:8080/curtain_shop/ খুলুন।
+• MySQL-এর ডিফল্ট সেটিং 127.0.0.1, পোর্ট 3306, ইউজার root, পাসওয়ার্ড ফাঁকা।
+  ভিন্ন হলে README.md দেখে config/local.php বানান।
+• PHP 8.0 বা পরের সংস্করণ ব্যবহার করুন। PHP 8.2 সহ XAMPP সুপারিশ করা হচ্ছে।
+• এই ডেমো লোকাল ল্যাবের জন্য। ব্যক্তিগত তথ্য বা আসল পাসওয়ার্ড ব্যবহার করবেন না।
+
+জমা দেওয়ার আগে
+PDF-এ Git repository বাধ্যতামূলক। README.md-তে Git কমান্ড, MVC ফাইলের কাজ এবং
+প্রতিটি ভূমিকার আটটি অপারেশনের তালিকা আছে। প্রত্যেক সদস্যের নিজের অংশের কাজ,
+পরীক্ষা ও কমিট আলাদাভাবে সম্পন্ন করতে হবে। ZIP থেকে GitHub-এ স্বয়ংক্রিয়ভাবে
+কোনো কোড আপলোড হয় না।
